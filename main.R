@@ -25,7 +25,7 @@ Params <- list(
 # Source all the functions that are in the R folder
 sourceR <- function(folder) lapply(list.files(folder, pattern=".*R$"), 
                                    function(x) source(file.path(folder, x)))
-lapply(c("R/General"), sourceR)
+lapply(c("R", "R/General", "R/PublishingFunctions"), sourceR)
 
 
 # Makes folders to store the Reports
@@ -34,3 +34,7 @@ MakeOutputFolders(Params)
 PracticeTable <- GetPracticeTable(Params)
 
 Elements <- LoadReportElements(Params)
+
+CreateAllPracticeReports(PracticeTable, 
+                         Elements, 
+                         Params)
