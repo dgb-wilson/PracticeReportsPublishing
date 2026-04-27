@@ -34,3 +34,7 @@ MakeOutputFolders(Params)
 PracticeTable <- GetPracticeTable(Params)
 
 Elements <- LoadReportElements(Params)
+
+CreateAllPracticeReports(PracticeTable, 
+                         Elements, 
+                         Params)
