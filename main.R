@@ -14,8 +14,10 @@ library(flextable)
 
 # Define parameters for reading and writing templates and reports.
 Params <- list(
+  TemplateFile = "./Template/PracticeReportTemplate.pptx",
   InputFolder = "../PracticeReportsCharts/Output",
-  ReportOutput = "./Reports"
+  ReportOutput = "./Reports",
+  ElementsFile = "./Template/ReportElements.xlsx"
 )
 
 
@@ -28,3 +30,7 @@ lapply(c("R/General"), sourceR)
 
 # Makes folders to store the Reports
 MakeOutputFolders(Params)
+
+PracticeTable <- GetPracticeTable(Params)
+
+Elements <- LoadReportElements(Params)
